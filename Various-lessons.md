@@ -21,6 +21,26 @@ Nous avons défini une fonction nommée décor qui a un seul paramètre func. À
 Nous pourrions dire que la variable décorée est une version décorée de print_text - c’est print_text plus quelque chose. 
 En fait, si nous écrivions un décorateur utile, nous pourrions remplacer print_text par la version décorée.
 
+### Map & filter
+`map` et le `filter` des fonctions intégrées sont des fonctions d’ordre supérieur très utiles qui fonctionnent sur des listes (ou des objets similaires appelés itérables). 
+
+
+Le mappage de fonctions prend une fonction et un itérable en tant qu’arguments, et retourne un nouvel itérable avec la fonction appliquée à chaque argument.
+```py
+def add_five(x):
+    return x + 5
+
+nums = [11, 22, 33, 44, 55]
+result = list(map(add_five, nums))
+print(result)
+```
+Le filtre de fonction filtre un itérable en supprimant les éléments qui ne correspondent pas à un prédicat (une fonction qui retourne un booléen).
+
+```py
+nums = [11, 22, 33, 44, 55]
+res = list(filter(lambda x: x%2==0, nums))
+print(res)
+```
 ## Classes
 ### Classmethod
 Les méthodes des objets que nous avons examinés jusqu’à présent sont appelées par une instance d’une classe, qui est ensuite transmise au paramètre self de la méthode.
